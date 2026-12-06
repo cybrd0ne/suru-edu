@@ -110,7 +110,9 @@ without the assistant. State in the pull request where you used one.
 
 ## Contribution workflow
 
-The full rules are in [CONTRIBUTING.md](./CONTRIBUTING.md). In short:
+The step-by-step guide, from forking to the merged PR, is in
+[HOW-TO-CONTRIBUTE.md](./HOW-TO-CONTRIBUTE.md). The rules every PR is held to are in
+[CONTRIBUTING.md](./CONTRIBUTING.md). In short:
 
 ```bash
 # 1. Fork on GitHub, then clone your fork

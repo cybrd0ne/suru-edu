@@ -1,8 +1,10 @@
 # Contributing to suru-edu
 
-Thank you for helping improve SURU. This project is community-driven and licensed
-under the **Mozilla Public License 2.0**. Contributions of any size are welcome:
-detection rules, pipeline fixes, dashboards, documentation, and new tier features.
+suru-edu is a teaching repository: students contribute bug fixes and detection
+content through pull requests, and those pull requests are evaluated. The
+[README](./README.md) explains what the evaluation looks at. This file is the
+rulebook every pull request is held to. The project is licensed under the
+**Mozilla Public License 2.0**.
 
 By submitting a contribution you agree it is licensed under the MPL-2.0 (the
 license of this repository).
@@ -17,6 +19,14 @@ license of this repository).
   load-bearing; new capabilities go *inside* the tier they belong to.
 - **A change is not complete until its docs are updated** in the same PR (tier
   `README.md`, tier `docs/`, and `.env.example` for any new variable).
+- **One problem per Pull Request.** A fix, its test and its docs travel together;
+  unrelated fixes go in separate PRs. Do not mix code changes with edits to the
+  root `README.md`, `CONTRIBUTING.md`, `SECURITY.md` or `.github/`.
+- **Keep paths and names stable.** Do not move or rename files, environment
+  variables, containers or index names unless the rename *is* the fix. Do not
+  reformat lines you are not changing.
+- **Open an issue first.** Describe the defect or detection gap with evidence,
+  then link the issue from the PR.
 - **No secrets, ever.** No `.env`, `*-key.pem`, private keys, real hostnames, or
   credentials in commits. `.gitignore` enforces the common cases — double-check
   your diff.
@@ -57,8 +67,11 @@ main (protected, release state)
 A PR can merge once:
 
 - [ ] **CI is green** (lint → test → scan — see `.github/workflows/ci.yml`).
-- [ ] **A CODEOWNER has approved** (see `.github/CODEOWNERS`). Branch protection on
-      `main` should enable *Require review from Code Owners*.
+- [ ] **A CODEOWNER has approved** (see `.github/CODEOWNERS`) and every review
+      conversation is resolved. CI on a PR from a fork starts only after a
+      maintainer approves the run.
+- [ ] **Evidence is in the PR**: command output, logs or screenshots showing
+      the problem before and the result after.
 - [ ] **Docs updated** for any changed workflow, config, script, or new env var.
 - [ ] **No secrets** in the diff.
 - [ ] Commit messages follow Conventional Commits. Signed commits (`--gpg-sign`)
@@ -104,11 +117,13 @@ explicitly what you could not verify and what the maintainer should run).
 
 ---
 
-## Roadmap
+## Where to contribute
 
-The four tiers are stable; these are the active expansion areas where help is
-especially welcome:
+The four tiers are stable; these are the areas with the most open work:
 
+- **OPNsense support in Tier 1** — `tier1-perimeter/scripts/platforms/opnsense.sh`
+  is a scaffold next to the complete pfSense driver. Stages marked `[STUB]` or
+  `TODO` need a verified implementation, a test, and a privilege matrix.
 - **Tier 4 operations plane** — orchestrator service, content/ruleset manager,
   alert curator, and an OIDC/oauth2-proxy auth option for the frontdoor.
 - **More detection content** — additional ATT&CK-mapped Sigma rules and Suricata

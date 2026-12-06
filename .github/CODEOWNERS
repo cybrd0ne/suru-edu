@@ -1,10 +1,9 @@
 # SURU (suru-edu) — Code Owners
 # ============================================================================
 # Enforces the merge gate documented in CONTRIBUTING.md: passing CI + a
-# CODEOWNER review before a protected branch can merge. For this to take effect,
-# enable Settings → Branches → (main, develop) → "Require review from Code Owners".
+# CODEOWNER review before a protected branch can merge. Branch protection on
+# main has "Require review from Code Owners" enabled.
 #
-# Replace @cybrd0ne below with the GitHub handle(s) or team(s) that own each area.
 # Matching is LAST-match-wins: more specific rules override broader ones above.
 # ============================================================================
 

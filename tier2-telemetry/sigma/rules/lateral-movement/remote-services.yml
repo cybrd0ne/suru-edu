@@ -1,0 +1,55 @@
+# SURU-EDU — Sigma Rule: Remote Services Lateral Movement
+# MITRE ATT&CK: TA0008 Lateral Movement / T1021 (Remote Services)
+# [STUB: this rule targets host process-creation telemetry (Sysmon-style
+# Image/CommandLine fields) that has no ECS v8 mapping in this deployment.
+# suru-ecs-template.json's `process` object carries only `process.pid` —
+# there is no process.command_line / process.executable / process.name, and
+# no endpoint/EDR log source is ingested today. Per the SIEM Security
+# Analytics plan (T1c), execution/persistence and other endpoint-sourced
+# detections are stub-only until a future EDR-agent (or other EDR) feed is
+# wired into tier3 ingestion. Grep evidence:
+#   grep -A2 '"process"' tier3-core/config/opensearch/index-templates/suru-ecs-template.json
+#   -> only "pid": {"type":"integer"}
+# Do not invent process.command_line/process.executable fields to make this
+# rule "work" — that produces silent zero-detections (plan Risk R2), not a
+# real detector. Re-author this rule against the real endpoint ECS schema
+# once T1c's endpoint field-mapping bridge lands and a live source exists.]
+# Migrated from (retired): sigma-rules/lateral-movement/t1021-remote-services.yaml
+title: SURU - Remote Services Lateral Movement (DEPRECATED — superseded by suru-lateral-movement.zeek)
+id: suru-lm-001
+status: deprecated
+description: |
+  DEPRECATED 2026-07-05. This endpoint-telemetry stub (process-creation
+  Image/CommandLine, no live ECS source on this deployment) is superseded by
+  the network-observable Zeek NOTICE detection
+  tier2-telemetry/zeek/scripts/suru-lateral-movement.zeek, which fires on the
+  fan-out of established connections to distinct internal hosts on remote-admin
+  ports (SSH/SMB/RDP/VNC) — the same T1021 intent, detectable from data this
+  deployment actually ingests. Kept for history; re-author against a real
+  endpoint ECS schema only if/when an EDR-agent feed lands and
+  process.command_line/process.executable exist (see the suru_endpoint.yml
+  stub). It binds to no detector and does not fire today.
+references:
+  - https://attack.mitre.org/techniques/T1021/
+author: SURU Detection Engineering
+date: 2026/01/01
+modified: 2026/06/24
+tags:
+  - attack.ta0008
+  - attack.t1021
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection:
+    Image|endswith:
+      - '/ssh'
+      - '/scp'
+      - '/rsync'
+    CommandLine|contains:
+      - '-o StrictHostKeyChecking=no'
+      - 'ProxyJump'
+  condition: selection
+falsepositives:
+  - Automated deployment pipelines (allowlist in tuning/)
+level: medium

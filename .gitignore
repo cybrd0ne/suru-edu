@@ -1,0 +1,62 @@
+# Secrets & Certs
+*.pem
+*.key
+*.crt
+*.p12
+# PKCS#12 bundle — keep key material out of git
+*.pfx
+.env
+.env.*
+!.env.example
+secrets/
+tier1-perimeter/backups/
+
+# SOPS age keys
+*.age
+age.key
+
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfplan
+.terraform.lock.hcl
+
+# Go
+bin/
+dist/
+vendor/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Docker
+*.log
+
+# IDE
+.idea/
+.vscode/
+.history/
+*.swp
+*.swo
+*~
+
+# Merge / patch leftovers
+*.orig
+*.rej
+*.bak
+
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Generated / local state (user-specific, not for repo)
+memory/
+
+# Generated / rendered output
+tier1-perimeter/rendered/
+tier2-telemetry/threat-intel/stix2/*.json
+tier3-core/config/opensearch/security-analytics/

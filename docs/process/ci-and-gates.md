@@ -31,7 +31,7 @@ holds and runs the verifier for each type it finds.
 | secrets | always | built-in scan for private keys and token shapes (a line with a placeholder word such as `CHANGE_ME` is an example); `gitleaks` when installed, with `.gitleaksignore` |
 | shell | `*.sh`, `.githooks/` | `bash -n`, `shellcheck --severity=warning` |
 | json | `*.json` | `jq empty`; a file starting with a `#` comment is an OpenSearch Dev Tools request, not JSON, and is left out |
-| yaml | `*.yml`, `*.yaml` | `yamllint` (relaxed) |
+| yaml | `*.yml`, `*.yaml` | `yamllint` (relaxed profile; an error fails, a warning does not) |
 | workflows | `.github/workflows` | actions pinned to a commit (`tools/harness/check-action-pins.sh`); `actionlint` |
 | python | `*.py` | `ruff check`; `pytest` when tests exist |
 | go | `go.mod` | `go vet ./...`, `go test ./...` |

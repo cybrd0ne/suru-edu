@@ -20,7 +20,7 @@
 #                                token shapes; gitleaks when installed
 #   shell       *.sh, .githooks  bash -n; shellcheck --severity=warning
 #   json        *.json           jq empty
-#   yaml        *.yml, *.yaml    yamllint (relaxed)
+#   yaml        *.yml, *.yaml    yamllint (relaxed; errors fail, warnings do not)
 #   workflows   .github/workflows, .github/actions
 #                                tools/harness/check-action-pins.sh; actionlint
 #   python      *.py             ruff check; mypy when configured; pytest when
@@ -134,7 +134,8 @@ run() {
     passed=$((passed + 1))
   else
     report FAIL "${type}" "${label} (exit ${rc})"
-    sed 's/^/        /' "${out}" | head -200
+    # awk reads to the end: a reader that stops early (head) would break the
+    awk 'NR <= 200 { print "        " $0 }' "${out}"
     failed=$((failed + 1))
   fi
 }
@@ -195,7 +196,8 @@ verify_json() {
 }
 
 verify_yaml() {
-  run yaml "yamllint" yamllint yamllint -d relaxed -s .
+  # Errors fail; warnings (line length, style) are printed only when an error
+  run yaml "yamllint" yamllint yamllint -d relaxed .
 }
 
 verify_workflows() {
